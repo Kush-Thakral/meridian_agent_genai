@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1120; /* Darker, solid background to match the screenshot */
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #f8fafc;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.page {
+    width: min(1000px, 95vw);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+}
+
+/* --- Header Section --- */
+.header {
+    padding: 0 20px 24px 20px;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.header p {
+    color: #94a3b8;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.status {
+    display: inline-flex;
+    background: #1e3a8a; /* Dark blue background for the badge */
+    color: #93c5fd;      /* Light blue text */
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* --- Chat Panel & Messages --- */
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #0f172a;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    display: flex;
+    width: 100%;
+}
+
+.user {
+    justify-content: flex-end;
+}
+
+.assistant {
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 75%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+.user .message-content {
+    background: #3b82f6; /* Vibrant blue to match the screenshot */
+    color: #ffffff;
+    /* Slightly less rounded on the top right to indicate a sent message */
+    border-top-right-radius: 4px; 
+}
+
+.assistant .message-content {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-top-left-radius: 4px;
+}
+
+/* --- Summary Box --- */
+/* Added to handle the "Summary - Client: Amit..." element in your image */
+.summary-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 0 24px 12px 24px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.summary-box strong {
+    display: block;
+    color: #f8fafc;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+/* --- Input Area --- */
+.input-area {
+    padding: 0 24px 24px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center; /* Ensures the button and text area align perfectly */
+}
+
+#userInput {
+    flex: 1;
+    background: #0b1120;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 20px;
+    resize: none;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    height: 54px; /* Fixed height for single-line appearance scaling */
+    line-height: 20px;
+    transition: border-color 0.2s ease;
+}
+
+#userInput::placeholder {
+    color: #64748b;
+}
+
+#userInput:focus {
+    border-color: #3b82f6;
+}
+
+#sendButton {
+    height: 54px; /* Match height with input */
+    padding: 0 32px;
+    border: none;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#sendButton:hover {
+    background: #2563eb; /* Slightly darker blue on hover */
+}
+
+#sendButton:active {
+    transform: translateY(1px);
+}
+
+#sendButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
